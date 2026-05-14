@@ -10,6 +10,7 @@ import Food from "./Food";
 import { checkEatsFood } from "../utils/checkEatsFood";
 import { randomFoodPosition } from "../utils/randomFoodPosition";
 import Header from "./Header";
+import GameOver from "./GameOver";
 
 const SNAKE_INITIAL_POSITION = [{ x: 5, y: 5 }];
 const FOOD_INITIAL_POSITION = { x: 5, y: 20 };
@@ -103,22 +104,31 @@ export default function Game(): JSX.Element {
     setScore(0);
     setDirection(Direction.Right);
     setIsPaused(false);
-  }
+  };
 
   const pauseGame = () => {
-    setIsPaused(!isPaused)
-  }
+    setIsPaused(!isPaused);
+  };
 
   return (
     <PanGestureHandler onGestureEvent={handleGesture}>
       <SafeAreaView style={styles.container}>
-        <Header isPaused={isPaused} pauseGame={pauseGame} reloadGame={reloadGame}>
-          <Text style={{fontSize: 22, fontWeight: 'bold', color: Colors.primary}}>{score}</Text>
-          </Header>
+        <Header
+          isPaused={isPaused}
+          pauseGame={pauseGame}
+          reloadGame={reloadGame}
+        >
+          <Text
+            style={{ fontSize: 22, fontWeight: "bold", color: Colors.primary }}
+          >
+            {score}
+          </Text>
+        </Header>
         <View style={styles.boundaries}>
           <Snake snake={snake} />
           <Food x={food.x} y={food.y} />
         </View>
+        {isGameOver && <GameOver score={score} onRestart={reloadGame} />}
       </SafeAreaView>
     </PanGestureHandler>
   );
