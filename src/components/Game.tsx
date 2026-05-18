@@ -12,6 +12,7 @@ import { randomFoodPosition } from "../utils/randomFoodPosition";
 import Header from "./Header";
 import GameOver from "./GameOver";
 
+
 const SNAKE_INITIAL_POSITION = [{ x: 5, y: 5 }];
 const FOOD_INITIAL_POSITION = { x: 5, y: 20 };
 const GAME_BOUNDS = { xMin: 0, xMax: 32, yMin: 0, yMax: 53 };
